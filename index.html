@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Community LA — Sponsorship</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Styrene+A:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ───── Anthropic Palette ───── */
+    :root {
+      --bg:        #1a1410;
+      --bg-card:   #231e18;
+      --bg-card-hover: #2a2319;
+      --border:    rgba(218,119,86,0.12);
+      --border-hover: rgba(218,119,86,0.3);
+      --text:      #f5efe8;
+      --text-muted: #a69a8a;
+      --text-dim:  #7a6e5e;
+      --accent:    #DA7756;
+      --accent-light: #E8A87C;
+      --accent-glow: rgba(218,119,86,0.15);
+      --cream:     #f5efe8;
+      --warm-dark: #0f0c09;
+    }
+
+    /* ───── Reset & Base ───── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ───── Utilities ───── */
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 100px 0; }
+    .gradient-text {
+      background: linear-gradient(135deg, #DA7756, #E8A87C, #F0C4A0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .badge-accent { background: var(--accent-glow); color: var(--accent); border: 1px solid rgba(218,119,86,0.25); }
+    .badge-warm   { background: rgba(232,168,124,0.1); color: var(--accent-light); border: 1px solid rgba(232,168,124,0.2); }
+
+    /* ───── Navigation ───── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(26,20,16,0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .container {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 1rem; letter-spacing: -0.02em;
+    }
+    .nav-logo svg { flex-shrink: 0; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-size: 0.85rem; font-weight: 500; color: var(--text-muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--cream); }
+    .nav-cta {
+      padding: 8px 20px; border-radius: 8px; font-size: 0.85rem; font-weight: 600;
+      background: var(--accent); color: #fff;
+      transition: opacity 0.2s; border: none; cursor: pointer;
+    }
+    .nav-cta:hover { opacity: 0.9; }
+    .mobile-toggle { display: none; background: none; border: none; color: var(--cream); font-size: 1.5rem; cursor: pointer; }
+
+    /* ───── Hero ───── */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding-top: 64px;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -30%; left: -10%; width: 60%; height: 80%;
+      background: radial-gradient(ellipse, rgba(218,119,86,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -20%; right: -20%; width: 50%; height: 70%;
+      background: radial-gradient(ellipse, rgba(232,168,124,0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero .container { position: relative; z-index: 1; text-align: center; }
+
+    /* Anthropic wordmark */
+    .hero-anthropic {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      margin-bottom: 32px; opacity: 0.7;
+    }
+    .hero-anthropic span { font-size: 0.8rem; color: var(--text-dim); font-weight: 500; letter-spacing: 0.04em; }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      font-weight: 900; letter-spacing: -0.03em;
+      line-height: 1.08; margin-bottom: 24px;
+    }
+    .hero p {
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+      color: var(--text-muted); max-width: 620px; margin: 0 auto 48px;
+    }
+    .hero-stats {
+      display: flex; justify-content: center; gap: 48px; flex-wrap: wrap;
+      margin-top: 64px;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat .num {
+      font-size: 2.5rem; font-weight: 800; letter-spacing: -0.02em;
+    }
+    .hero-stat .label { font-size: 0.8rem; color: var(--text-dim); margin-top: 4px; font-weight: 500; }
+    .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      padding: 14px 32px; border-radius: 12px; font-size: 1rem; font-weight: 600;
+      background: var(--accent); color: #fff;
+      transition: transform 0.2s, box-shadow 0.2s; border: none; cursor: pointer;
+      display: inline-block;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(218,119,86,0.3); }
+    .btn-secondary {
+      padding: 14px 32px; border-radius: 12px; font-size: 1rem; font-weight: 600;
+      background: rgba(245,239,232,0.06); color: var(--text);
+      border: 1px solid rgba(245,239,232,0.1); transition: background 0.2s; cursor: pointer;
+      display: inline-block;
+    }
+    .btn-secondary:hover { background: rgba(245,239,232,0.1); }
+
+    /* ───── Powered by Anthropic banner ───── */
+    .anthropic-banner {
+      text-align: center; padding: 48px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .anthropic-banner .powered-by { font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; margin-bottom: 16px; }
+    .anthropic-logo-row {
+      display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap;
+    }
+    .anthropic-logo-row .product-tag {
+      padding: 8px 20px; border-radius: 100px;
+      background: var(--accent-glow);
+      border: 1px solid rgba(218,119,86,0.2);
+      font-size: 0.88rem; font-weight: 600; color: var(--accent-light);
+    }
+
+    /* ───── About ───── */
+    #about { background: linear-gradient(180deg, var(--bg) 0%, #1e1812 100%); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+    }
+    .about-text h2 {
+      font-size: 2.4rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 20px;
+    }
+    .about-text p { color: var(--text-muted); margin-bottom: 16px; font-size: 1.05rem; }
+    .about-details {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px;
+    }
+    .about-detail {
+      padding: 20px; border-radius: 12px;
+      background: rgba(245,239,232,0.03);
+      border: 1px solid var(--border);
+    }
+    .about-detail .label { font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+    .about-detail .value { font-size: 1rem; font-weight: 600; margin-top: 4px; }
+
+    .stats-visual {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    }
+    .stat-card {
+      padding: 28px 24px; border-radius: 16px;
+      background: rgba(245,239,232,0.03);
+      border: 1px solid var(--border);
+      transition: border-color 0.3s;
+    }
+    .stat-card:hover { border-color: var(--border-hover); }
+    .stat-card .num { font-size: 2rem; font-weight: 800; }
+    .stat-card .label { font-size: 0.82rem; color: var(--text-dim); margin-top: 4px; }
+    .stat-card.highlight {
+      grid-column: span 2;
+      background: linear-gradient(135deg, rgba(218,119,86,0.08), rgba(232,168,124,0.04));
+      border-color: rgba(218,119,86,0.25);
+    }
+
+    /* ───── Events Track Record ───── */
+    #events { background: var(--bg); }
+    .section-header { text-align: center; margin-bottom: 64px; }
+    .section-header h2 { font-size: 2.4rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .section-header p { color: var(--text-dim); font-size: 1.05rem; max-width: 540px; margin: 0 auto; }
+
+    .events-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .event-card {
+      padding: 32px 24px; border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .event-card:hover { transform: translateY(-4px); border-color: var(--border-hover); }
+    .event-card .event-reg { font-size: 2.2rem; font-weight: 800; margin-bottom: 8px; }
+    .event-card .event-name { font-size: 0.95rem; font-weight: 600; margin-bottom: 8px; }
+    .event-card .event-format { font-size: 0.8rem; color: var(--text-dim); }
+
+    .companies-banner {
+      margin-top: 64px; padding: 32px; border-radius: 16px;
+      background: rgba(245,239,232,0.02);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .companies-banner .label { font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; margin-bottom: 16px; }
+    .companies-banner .logos {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 40px;
+      font-size: 1rem; font-weight: 600; color: var(--text-dim);
+    }
+    .companies-banner .logos span { transition: color 0.2s; }
+    .companies-banner .logos span:hover { color: var(--accent); }
+
+    /* ───── Audience Breakdown ───── */
+    #audience { background: linear-gradient(180deg, var(--bg) 0%, #1e1812 50%, var(--bg) 100%); }
+    .audience-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .audience-card {
+      padding: 36px 28px; border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+    .audience-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+    .audience-bar-group { display: flex; flex-direction: column; gap: 14px; }
+    .audience-bar { display: flex; flex-direction: column; gap: 6px; }
+    .audience-bar .bar-label {
+      display: flex; justify-content: space-between;
+      font-size: 0.85rem; color: var(--text-muted);
+    }
+    .audience-bar .bar-label .pct { font-weight: 700; color: var(--accent-light); }
+    .audience-bar .bar-track {
+      height: 8px; border-radius: 100px;
+      background: rgba(245,239,232,0.06);
+      overflow: hidden;
+    }
+    .audience-bar .bar-fill {
+      height: 100%; border-radius: 100px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-light));
+      transition: width 1s ease;
+    }
+    .audience-roles {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;
+    }
+    .role-tag {
+      padding: 6px 14px; border-radius: 100px;
+      background: rgba(218,119,86,0.08);
+      border: 1px solid rgba(218,119,86,0.15);
+      font-size: 0.78rem; font-weight: 500; color: var(--accent-light);
+    }
+
+    /* ───── Sponsorship Tiers ───── */
+    #tiers {
+      background: var(--bg);
+    }
+    .tiers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .tier-card {
+      padding: 40px 32px; border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .tier-card:hover { transform: translateY(-4px); }
+    .tier-card.featured {
+      background: linear-gradient(180deg, rgba(218,119,86,0.1) 0%, rgba(218,119,86,0.03) 100%);
+      border-color: rgba(218,119,86,0.4);
+      position: relative;
+    }
+    .tier-card.featured::before {
+      content: 'MOST POPULAR';
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      padding: 4px 16px; border-radius: 100px;
+      background: var(--accent);
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; color: #fff;
+    }
+    .tier-icon { font-size: 2rem; margin-bottom: 16px; }
+    .tier-name { font-size: 1.25rem; font-weight: 700; margin-bottom: 4px; }
+    .tier-price { font-size: 2rem; font-weight: 800; margin-bottom: 4px; }
+    .tier-price span { font-size: 0.9rem; font-weight: 500; color: var(--text-dim); }
+    .tier-bundle { font-size: 0.82rem; color: var(--accent-light); margin-bottom: 20px; }
+    .tier-desc { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+    .tier-features { list-style: none; flex: 1; }
+    .tier-features li {
+      padding: 8px 0; font-size: 0.88rem; color: #d4ccc0;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .tier-features li::before {
+      content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; margin-top: 1px;
+    }
+    .tier-cta {
+      margin-top: 32px; padding: 14px; border-radius: 12px; text-align: center;
+      font-weight: 600; font-size: 0.95rem; cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s; border: none; width: 100%;
+    }
+    .tier-cta-outline {
+      background: rgba(245,239,232,0.06);
+      border: 1px solid rgba(245,239,232,0.12);
+      color: var(--text);
+    }
+    .tier-cta-outline:hover { background: rgba(245,239,232,0.1); }
+    .tier-cta-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .tier-cta-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(218,119,86,0.3); }
+
+    /* ───── Why Sponsor ───── */
+    #why { background: linear-gradient(180deg, var(--bg) 0%, #1e1812 100%); }
+    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .why-card {
+      padding: 36px 28px; border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: border-color 0.3s;
+    }
+    .why-card:hover { border-color: var(--border-hover); }
+    .why-card .icon { font-size: 1.8rem; margin-bottom: 16px; }
+    .why-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+    .why-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ───── Trust ───── */
+    #trust { background: var(--bg); }
+    .trust-box {
+      max-width: 720px; margin: 0 auto; padding: 48px; border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+    .trust-box h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: 8px; text-align: center; }
+    .trust-box .subtitle { text-align: center; color: var(--text-dim); margin-bottom: 32px; font-size: 0.95rem; }
+    .trust-list { list-style: none; }
+    .trust-list li {
+      padding: 12px 0; font-size: 0.95rem;
+      display: flex; align-items: flex-start; gap: 12px;
+      border-bottom: 1px solid rgba(245,239,232,0.04);
+    }
+    .trust-list li:last-child { border-bottom: none; }
+    .trust-list .icon-no { color: #f87171; font-weight: 700; flex-shrink: 0; }
+    .trust-list .icon-yes { color: #6ee7b7; font-weight: 700; flex-shrink: 0; }
+
+    /* ───── Upcoming Events ───── */
+    #upcoming { background: linear-gradient(180deg, var(--bg) 0%, #1e1812 100%); }
+    .upcoming-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .upcoming-card {
+      padding: 32px 24px; border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: border-color 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .upcoming-card:hover { border-color: var(--border-hover); }
+    .upcoming-card .month { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 12px; }
+    .upcoming-card .event-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .upcoming-card .expected { font-size: 0.82rem; color: var(--text-dim); }
+    .upcoming-card.next::after {
+      content: 'NEXT UP';
+      position: absolute; top: 16px; right: 16px;
+      padding: 3px 10px; border-radius: 100px;
+      background: rgba(218,119,86,0.2); color: var(--accent);
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em;
+    }
+
+    /* ───── CTA / Contact ───── */
+    #contact { background: var(--bg); }
+    .cta-box {
+      text-align: center; max-width: 640px; margin: 0 auto;
+      padding: 80px 48px; border-radius: 24px;
+      background: linear-gradient(135deg, rgba(218,119,86,0.08), rgba(232,168,124,0.04));
+      border: 1px solid rgba(218,119,86,0.25);
+      position: relative; overflow: hidden;
+    }
+    .cta-box::before {
+      content: '';
+      position: absolute; top: -60%; left: -40%; width: 120%; height: 120%;
+      background: radial-gradient(ellipse, rgba(218,119,86,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-box h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: 12px; position: relative; }
+    .cta-box p { color: var(--text-muted); margin-bottom: 36px; font-size: 1.05rem; position: relative; }
+    .cta-box .contact-info { position: relative; }
+    .cta-box .contact-info .name { font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
+    .cta-box .contact-info .title { font-size: 0.88rem; color: var(--text-dim); margin-bottom: 20px; }
+    .cta-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; }
+
+    /* ───── Footer ───── */
+    footer {
+      padding: 40px 0; text-align: center;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem; color: var(--text-dim);
+    }
+    footer a { color: var(--text-muted); transition: color 0.2s; }
+    footer a:hover { color: var(--accent); }
+
+    /* ───── Animations ───── */
+    .fade-in {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ───── Claude Icon SVG inline helper ───── */
+    .claude-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+
+    /* ───── Responsive ───── */
+    @media (max-width: 1024px) {
+      .tiers-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+      .events-grid { grid-template-columns: repeat(2, 1fr); }
+      .upcoming-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+      .audience-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .events-grid { grid-template-columns: 1fr; }
+      .upcoming-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .mobile-toggle { display: block; }
+      .hero h1 { font-size: 2.4rem; }
+      .hero-stats { gap: 32px; }
+      .section { padding: 64px 0; }
+      .cta-box { padding: 48px 24px; }
+      .trust-box { padding: 32px 24px; }
+      .anthropic-logo-row { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ───── Navigation ───── -->
+<nav>
+  <div class="container">
+    <div class="nav-logo">
+      <!-- Claude sparkle icon -->
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="#DA7756"/></svg>
+      <span class="gradient-text">Claude Community LA</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#audience">Audience</a></li>
+      <li><a href="#tiers">Sponsorship</a></li>
+      <li><a href="#why">Why Sponsor</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Let's Talk</a>
+    <button class="mobile-toggle" onclick="document.querySelector('.nav-links').style.display = document.querySelector('.nav-links').style.display === 'flex' ? 'none' : 'flex'" aria-label="Toggle menu">&#9776;</button>
+  </div>
+</nav>
+
+<!-- ───── Hero ───── -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-anthropic">
+      <!-- Anthropic logotype -->
+      <svg width="120" height="18" viewBox="0 0 612 80" fill="#DA7756">
+        <path d="M84.42 0H60.78L0 78.56h23.64L84.42 0ZM60.78 0l41.46 78.56H78.6L60.78 0ZM157.06 78.56h-22.14V0h22.14v78.56ZM233.76 0h-64.32v18.9h21.06v59.66h22.14V18.9h21.12V0ZM292.86 0h-22.14v31.5h-27.54V0h-22.14v78.56h22.14V50.4h27.54v28.16h22.14V0ZM351.96 78.56h-22.14V0h45.36c15.18 0 24.66 10.08 24.66 23.1v0.6c0 13.02-9.48 23.1-24.66 23.1h-23.22v31.76Zm22.14-50.4c5.04 0 8.1-3.18 8.1-7.86v-0.6c0-4.68-3.06-7.8-8.1-7.8h-22.14v16.26h22.14ZM466.98 0h-53.34v78.56h53.34V59.66h-31.2V48.3h27.54V29.4h-27.54V18.9h31.2V0ZM488.52 0v78.56h22.14V0h-22.14ZM578.76 22.5c-0.6-13.02-12.06-23.7-29.22-23.7-17.16 0-29.82 10.08-29.82 24.3 0 14.22 9.48 20.16 26.64 24.3 10.68 2.58 14.88 4.8 14.88 9.48 0 4.68-4.38 7.8-11.7 7.8-7.92 0-14.1-3.72-14.7-11.52h-22.14c0.6 17.16 14.1 28.56 36.84 28.56 17.76 0 33.84-9.48 33.84-27.24 0-15.18-12.06-21.06-27.84-24.9-9.48-2.28-13.68-4.2-13.68-8.28 0-3.78 3.78-6.6 9.78-6.6 6.6 0 11.4 3.12 12 11.4l15.12-3.6Z"/>
+      </svg>
+      <span>Community Event</span>
+    </div>
+    <span class="badge badge-accent">Now Accepting Q2 2026 Sponsors</span>
+    <h1 style="margin-top:24px">Sponsor LA's Premier<br><span class="gradient-text">Claude Builder Community</span></h1>
+    <p>Claude Community LA connects your brand with the developers, founders, and operators who are actively building with Claude. Hands-on workshops. Curated audiences. Real engagement.</p>
+    <div class="hero-buttons">
+      <a href="#tiers" class="btn-primary">View Sponsorship Tiers</a>
+      <a href="#contact" class="btn-secondary">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="num gradient-text">392</div>
+        <div class="label">Total Registrations</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num gradient-text">83+</div>
+        <div class="label">Companies Represented</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num gradient-text">55%</div>
+        <div class="label">Hands-on Claude Experience</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num gradient-text">52%</div>
+        <div class="label">Curated Approval Rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── Anthropic Ecosystem Banner ───── -->
+<div class="anthropic-banner">
+  <div class="container">
+    <div class="powered-by">Covering the Full Claude Ecosystem</div>
+    <div class="anthropic-logo-row">
+      <div class="product-tag">Claude Chat</div>
+      <div class="product-tag">Claude Code</div>
+      <div class="product-tag">Claude Cowork</div>
+      <div class="product-tag">MCP Servers</div>
+      <div class="product-tag">Agent SDK</div>
+    </div>
+  </div>
+</div>
+
+<!-- ───── About ───── -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text fade-in">
+        <span class="badge badge-warm">Who We Are</span>
+        <h2 style="margin-top:20px">Built by Builders,<br><span class="gradient-text">for Builders</span></h2>
+        <p>Claude Community LA is Los Angeles' premier community for AI builders, operators, and founders exploring the Claude ecosystem. We run hands-on workshops, live demos, and builder meetups that bring together technical professionals who are actively shipping with AI.</p>
+        <p>Every attendee is curated and vetted — a 52% approval rate means the people in the room are serious about building.</p>
+        <div class="about-details">
+          <div class="about-detail">
+            <div class="label">Founded By</div>
+            <div class="value">Evan Grenda</div>
+          </div>
+          <div class="about-detail">
+            <div class="label">Role</div>
+            <div class="value">Sr. GenAI GTM @ AWS</div>
+          </div>
+          <div class="about-detail">
+            <div class="label">Location</div>
+            <div class="value">Venice / Westside, LA</div>
+          </div>
+          <div class="about-detail">
+            <div class="label">Platform</div>
+            <div class="value">Luma Events</div>
+          </div>
+        </div>
+      </div>
+      <div class="stats-visual fade-in">
+        <div class="stat-card highlight">
+          <div class="num gradient-text">317</div>
+          <div class="label">Unique registrants across 4 events</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">205</div>
+          <div class="label">Approved attendees (curated &amp; vetted)</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">30</div>
+          <div class="label">Founders, CEOs &amp; CTOs</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">~100</div>
+          <div class="label">Average registrations per event</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">74%</div>
+          <div class="label">Best check-in rate</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── Event Track Record ───── -->
+<section id="events" class="section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="badge badge-accent">Proven Track Record</span>
+      <h2 style="margin-top:20px">Events That Keep <span class="gradient-text">Growing</span></h2>
+      <p>From intimate 30-person workshops to 142-registration meetups — and accelerating.</p>
+    </div>
+    <div class="events-grid fade-in">
+      <div class="event-card">
+        <div class="event-reg gradient-text">106</div>
+        <div class="event-name">Claude Code for Everyone</div>
+        <div class="event-format">Hands-on workshop + demos</div>
+      </div>
+      <div class="event-card">
+        <div class="event-reg gradient-text">111</div>
+        <div class="event-name">Hone Your AI Superpowers</div>
+        <div class="event-format">Deep-dive technical session</div>
+      </div>
+      <div class="event-card">
+        <div class="event-reg gradient-text">30</div>
+        <div class="event-name">Automate Your Life</div>
+        <div class="event-format">Intimate workshop &middot; 74% check-in</div>
+      </div>
+      <div class="event-card">
+        <div class="event-reg gradient-text">142</div>
+        <div class="event-name">Claude Cowork Meetup</div>
+        <div class="event-format">Meetup + live demos &middot; Largest yet</div>
+      </div>
+    </div>
+    <div class="companies-banner fade-in">
+      <div class="label">Notable Companies in Attendance</div>
+      <div class="logos">
+        <span>Amazon</span><span>Google</span><span>TikTok</span><span>Verizon</span>
+        <span>American Honda</span><span>Cruise (GM)</span><span>ServiceTitan</span>
+        <span>Recharge</span><span>West Monroe</span><span>+ dozens more</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── Audience Breakdown ───── -->
+<section id="audience" class="section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="badge badge-accent">Know Your Audience</span>
+      <h2 style="margin-top:20px">Who's in the <span class="gradient-text">Room</span></h2>
+      <p>A curated mix of builders, buyers, and decision-makers across the Claude ecosystem.</p>
+    </div>
+    <div class="audience-grid fade-in">
+      <!-- Company Size -->
+      <div class="audience-card">
+        <h3><span style="font-size:1.3rem">&#127970;</span> Company Size Breakdown</h3>
+        <div class="audience-bar-group">
+          <div class="audience-bar">
+            <div class="bar-label"><span>SMB &amp; Startups (1–500)</span><span class="pct">63%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:63%"></div></div>
+          </div>
+          <div class="audience-bar">
+            <div class="bar-label"><span>Mid-Market (501–5,000)</span><span class="pct">16%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:16%"></div></div>
+          </div>
+          <div class="audience-bar">
+            <div class="bar-label"><span>Enterprise (5,000+)</span><span class="pct">9%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:9%"></div></div>
+          </div>
+          <div class="audience-bar">
+            <div class="bar-label"><span>Founders / CEOs / CTOs</span><span class="pct">8%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:8%"></div></div>
+          </div>
+        </div>
+      </div>
+      <!-- Claude Experience -->
+      <div class="audience-card">
+        <h3><span style="font-size:1.3rem">&#9889;</span> Claude Experience Level</h3>
+        <div class="audience-bar-group">
+          <div class="audience-bar">
+            <div class="bar-label"><span>Daily user</span><span class="pct">21%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:21%"></div></div>
+          </div>
+          <div class="audience-bar">
+            <div class="bar-label"><span>Regular (multiple times/week)</span><span class="pct">15%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:15%"></div></div>
+          </div>
+          <div class="audience-bar">
+            <div class="bar-label"><span>Occasional user</span><span class="pct">9%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:9%"></div></div>
+          </div>
+          <div class="audience-bar">
+            <div class="bar-label"><span>New but highly interested</span><span class="pct">19%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:19%"></div></div>
+          </div>
+        </div>
+      </div>
+      <!-- Roles -->
+      <div class="audience-card" style="grid-column: span 2;">
+        <h3><span style="font-size:1.3rem">&#128188;</span> Roles Represented</h3>
+        <div class="audience-roles">
+          <span class="role-tag">Founders &amp; CEOs</span>
+          <span class="role-tag">CTOs</span>
+          <span class="role-tag">Software Engineers</span>
+          <span class="role-tag">AI/ML Engineers</span>
+          <span class="role-tag">Product Managers</span>
+          <span class="role-tag">Solutions Architects</span>
+          <span class="role-tag">Marketing Leaders</span>
+          <span class="role-tag">Operators</span>
+        </div>
+        <h3 style="margin-top: 24px;"><span style="font-size:1.3rem">&#127919;</span> Use Cases Represented</h3>
+        <div class="audience-roles">
+          <span class="role-tag">AI Agencies</span>
+          <span class="role-tag">Fintech</span>
+          <span class="role-tag">Healthcare</span>
+          <span class="role-tag">Fashion</span>
+          <span class="role-tag">Logistics</span>
+          <span class="role-tag">Enterprise Automation</span>
+          <span class="role-tag">Developer Tools</span>
+          <span class="role-tag">Creative &amp; Media</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── Sponsorship Tiers ───── -->
+<section id="tiers" class="section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="badge badge-accent">Sponsorship Packages</span>
+      <h2 style="margin-top:20px">Choose Your Level of<br><span class="gradient-text">Impact</span></h2>
+      <p>Flexible tiers designed for companies of all sizes. Multi-event bundles available.</p>
+    </div>
+    <div class="tiers-grid fade-in">
+
+      <!-- Community Sponsor -->
+      <div class="tier-card">
+        <div class="tier-icon">&#129353;</div>
+        <div class="tier-name">Community Sponsor</div>
+        <div class="tier-price">$500 <span>/ event</span></div>
+        <div class="tier-bundle">3-event bundle: $1,200 (save 20%)</div>
+        <div class="tier-desc">Get your brand in front of LA's most active AI builder community.</div>
+        <ul class="tier-features">
+          <li>Logo on event page (Luma listing)</li>
+          <li>Logo on opening &amp; closing slides</li>
+          <li>Mention in pre-event email to all registrants</li>
+          <li>Mention in post-event recap email</li>
+          <li>1 social media mention (event promotion)</li>
+        </ul>
+        <p style="font-size:0.8rem; color:var(--text-dim); margin-top:16px;">Ideal for: Dev tool startups, API providers, early-stage companies</p>
+        <a href="#contact" class="tier-cta tier-cta-outline">Get Started</a>
+      </div>
+
+      <!-- Builder Partner -->
+      <div class="tier-card featured">
+        <div class="tier-icon">&#129352;</div>
+        <div class="tier-name">Builder Partner</div>
+        <div class="tier-price">$1,500 <span>/ event</span></div>
+        <div class="tier-bundle">3-event bundle: $3,600 (save 20%)</div>
+        <div class="tier-desc">Deeper engagement with hands-on access to attendees.</div>
+        <ul class="tier-features">
+          <li>Everything in Community Sponsor</li>
+          <li>5–10 minute demo or speaking slot</li>
+          <li>Logo &amp; blurb in all event emails</li>
+          <li>Dedicated mention from stage by host</li>
+          <li>Option to provide API credits or swag</li>
+          <li>Your team attends &amp; networks at event</li>
+          <li>Logo in event recap content</li>
+        </ul>
+        <p style="font-size:0.8rem; color:var(--text-dim); margin-top:16px;">Ideal for: Developer platforms, infrastructure &amp; AI tooling companies</p>
+        <a href="#contact" class="tier-cta tier-cta-primary">Get Started</a>
+      </div>
+
+      <!-- Headline Sponsor -->
+      <div class="tier-card">
+        <div class="tier-icon">&#129351;</div>
+        <div class="tier-name">Headline Sponsor</div>
+        <div class="tier-price">$3,500 <span>/ event</span></div>
+        <div class="tier-bundle">Quarterly (3 events): $9,000 (save 14%)</div>
+        <div class="tier-desc">Own the event. Maximum visibility and influence.</div>
+        <ul class="tier-features">
+          <li>Everything in Builder Partner</li>
+          <li>"Presented by [You]" on all materials</li>
+          <li>Co-branded event title on Luma</li>
+          <li>10–15 min keynote or featured demo slot</li>
+          <li>Logo on all promos, social &amp; email headers</li>
+          <li>Exclusive access to post-event survey data</li>
+          <li>Priority input on event topic or theme</li>
+          <li>Right of first refusal for next event</li>
+          <li>Intro to LA organizer network</li>
+        </ul>
+        <p style="font-size:0.8rem; color:var(--text-dim); margin-top:16px;">Ideal for: Cloud platforms, enterprise AI, and VC firms</p>
+        <a href="#contact" class="tier-cta tier-cta-outline">Get Started</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ───── Why Sponsor ───── -->
+<section id="why" class="section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="badge badge-warm">The Opportunity</span>
+      <h2 style="margin-top:20px">Why Sponsor <span class="gradient-text">Claude Community LA</span>?</h2>
+    </div>
+    <div class="why-grid fade-in">
+      <div class="why-card">
+        <div class="icon">&#127919;</div>
+        <h3>The Right Audience</h3>
+        <p>55% have hands-on Claude experience. These aren't tourists — they're builders actively shipping with AI tools.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon">&#128084;</div>
+        <h3>Decision-Maker Density</h3>
+        <p>8% are founders/CEOs/CTOs. 16% mid-market, 9% enterprise. Real budget holders in the room.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon">&#128200;</div>
+        <h3>Growing Fast</h3>
+        <p>From 30-person workshops to 142-registration meetups in months. LA's AI community is exploding and we're at the center.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon">&#127796;</div>
+        <h3>LA Is Underserved</h3>
+        <p>SF gets all the AI events. LA has the talent, the companies, and the appetite — but not enough high-quality community events.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon">&#128279;</div>
+        <h3>Network Effect</h3>
+        <p>Connected to AI Tinkerers LA (663 members), AI LA, The LA Grind (9,500+ newsletter), and Nerdstage. Visibility across the LA tech ecosystem.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon">&#129309;</div>
+        <h3>Authentic Engagement</h3>
+        <p>Small enough to have real conversations. Big enough to matter. No 500-person conferences where sponsors get ignored.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── Trust ───── -->
+<section id="trust" class="section">
+  <div class="container">
+    <div class="trust-box fade-in">
+      <h2>We Protect Our Community</h2>
+      <p class="subtitle">Sponsorship is about enabling builders, not extracting data.</p>
+      <ul class="trust-list">
+        <li><span class="icon-no">&#10005;</span> No attendee email lists or contact info shared</li>
+        <li><span class="icon-no">&#10005;</span> No hard sales pitches from stage — demos must be technical and valuable</li>
+        <li><span class="icon-no">&#10005;</span> No data scraping or unsolicited outreach to attendees</li>
+        <li><span class="icon-yes">&#10003;</span> Sponsors engage through value: credits, tools, expertise, and authentic participation</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ───── Upcoming Events ───── -->
+<section id="upcoming" class="section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="badge badge-accent">Q2 2026 Calendar</span>
+      <h2 style="margin-top:20px">Upcoming <span class="gradient-text">Events</span></h2>
+      <p>Monthly events with growing attendance and expanding topics across the Claude ecosystem.</p>
+    </div>
+    <div class="upcoming-grid fade-in">
+      <div class="upcoming-card next">
+        <div class="month">March 25</div>
+        <div class="event-title">Claude Cowork Workshop</div>
+        <div class="expected">140+ expected</div>
+      </div>
+      <div class="upcoming-card">
+        <div class="month">April 2026</div>
+        <div class="event-title">Claude Code: Build &amp; Ship</div>
+        <div class="expected">100+ expected</div>
+      </div>
+      <div class="upcoming-card">
+        <div class="month">May 2026</div>
+        <div class="event-title">AI Agents Workshop</div>
+        <div class="expected">100+ expected</div>
+      </div>
+      <div class="upcoming-card">
+        <div class="month">June 2026</div>
+        <div class="event-title">Summer Social</div>
+        <div class="expected">150+ expected</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── Contact / CTA ───── -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="cta-box fade-in">
+      <h2>Let's Build Something<br><span class="gradient-text">Together</span></h2>
+      <p>Interested in a custom package? Want to co-create an event around your product? Let's talk.</p>
+      <div class="contact-info">
+        <div class="name">Evan Grenda</div>
+        <div class="title">Sr. GenAI GTM Specialist, AWS &middot; Founder, Hey You Labs</div>
+        <div class="cta-links">
+          <a href="mailto:evangrenda@gmail.com" class="btn-primary">Email Evan</a>
+          <a href="https://grenda.ai" target="_blank" class="btn-secondary">grenda.ai</a>
+          <a href="https://heyoulabs.ai" target="_blank" class="btn-secondary">heyoulabs.ai</a>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center; margin-top:32px; font-size:0.85rem; color:var(--text-dim);">
+      Founding sponsor discounts available for early partners. Custom packages and multi-event bundles negotiable.
+    </p>
+  </div>
+</section>
+
+<!-- ───── Footer ───── -->
+<footer>
+  <div class="container">
+    <p>&copy; 2026 Claude Community LA &middot; Built in Venice, CA &middot; <a href="mailto:evangrenda@gmail.com">evangrenda@gmail.com</a></p>
+  </div>
+</footer>
+
+<!-- ───── Scroll Animations ───── -->
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
